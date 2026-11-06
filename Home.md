@@ -1,21 +1,6 @@
-# Minecraft Mod Static Application Security Test
+# Home
 
-Static analysis tool for Java/JVM bytecode scanning and heuristic threat assessment
-
-## Dependencies
-
-- [`cfr`](https://github.com/leibnitz27/cfr/releases/download/0.152/cfr-0.152.jar)
-- `ripgrep`
-- `grep`
-
-## Synopsis
-
-`./mod-sast.sh [PATH]`
-	- `[PATH]`:
-		The directory to scan for JARs to scan,
-		Optional--if not provided will scan the current working directory CWD.
-
-## Internal Docs
+## Technical Details
 
 ### Decompilation
 
@@ -25,7 +10,7 @@ Static analysis tool for Java/JVM bytecode scanning and heuristic threat assessm
 4. Waits for all decompilation jobs to complete
 5. Cleans up temporary directory on exit
 
-### Pattern Analysis
+### Analysis
 
 For each decompiled JAR, the tool searches for patterns in 13 threat categories
 
@@ -44,7 +29,7 @@ For each decompiled JAR, the tool searches for patterns in 13 threat categories
 1. Native Code Execution
 1. Concerning Data Interactions
 
-### Scoring
+### Detailed Scoring
 
 #### Logic
 
@@ -64,7 +49,7 @@ Each category is scored using a **quadratic scoring engine**:
 	- **[quad_mod]**: Quadratic multiplier (positive = increasing severity, negative = diminishing)
 	- **[min]/[max]**: Score bounds
 
-### Summarized Scoring
+### Generalized Scoring
 
 1. **Potential Invasiveness** (0-525 points)
 	- OSHI, Misc IDs, Uncommon FSI, Concerning FSI, Concerning DI
@@ -77,29 +62,6 @@ Each category is scored using a **quadratic scoring engine**:
 1. **Likelihood of Intent Masking** (0-300 points)
 	- Common/Concerning MOR, Common MOO
 	- Measures obfuscation and anti-analysis effort
-
-## Output
-
-### Report Format
-
-For each JAR file analyzed, mod-sast generates a detailed report:
-
-```txt
-Analyzing "/path/to/file.jar" @ "2024-01-15 14:30:22"...
-
-JAR references operating system & hardware identifiers 3 times.
-java.time.ZoneId
-oshi.hardware.HardwareAbstractionLayer
-System.getProperty('os.name')
-
-Points from OSHI: 25/85
-
-[Additional category scores...]
-
-Visible potential invasiveness: 142/525
-Visible potential for destruction: 87/510
-Likelihood of intent masking: 45/300
-```
 
 ### Output Files
 
@@ -132,41 +94,16 @@ i.e. `mc-sast-minecraft-1.20.1-KJasN.txt`
 - Uses advanced reflection for private method access or class loading
 - Uses JVM unsafe operations
 
-### Why Three Scores?
+### Design Philosophy
 
 A single cumulative score is **not sufficient** to determine if a mod is safe.
-Consider these scenarios--a mod with...
+Consider these scenarios—a mod with...
 
 1. **High potential for invasiveness but low destructive capability** might point to telemetry
 2. **High potential for destruction but low obfuscation** is transparent about its power
 3. **High likelihood of intent-masking but low invasiveness/destruction** *could* be commercial protection
 
 You may also need to weigh in the developer's reputability.
-
-## Technical Details
-
-### Pattern Matching with Ripgrep
-
-The tool uses ripgrep for fast, regex-based pattern matching:
-
-```bash
-rg -i "${args[@]}" --trim | sort -u
-```
-
-- `-i`: Case-insensitive matching
-- `--trim`: Remove leading/trailing whitespace
-- `sort -u`: Deduplicate results
-
-### Concurrent Decompilation
-
-JARs are decompiled in parallel using background jobs:
-
-```bash
-for jar in "${jars[@]}"; do
-	cfr "${jar}" --outputdir "${decompilation_dir}" --silent true &
-done
-wait # Wait for all jobs to complete
-```
 
 ## Limitations
 
