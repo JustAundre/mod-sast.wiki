@@ -44,24 +44,24 @@ Each category is scored using a **quadratic scoring engine**:
 #### Scoring Engine
 
 - `calc_score [numerator] [denominator] [base_add] [quad_mod] [min] [max] [readable_name] [array_name]`
-	- **[numerator]/[<denominator]**: Frequency at which points are added
-	- **[base_add]**: Initial points per finding
-	- **[quad_mod]**: Quadratic multiplier (positive = increasing severity, negative = diminishing)
-	- **[min]/[max]**: Score bounds
+  - **[numerator]/[<denominator]**: Frequency at which points are added
+  - **[base_add]**: Initial points per finding
+  - **[quad_mod]**: Quadratic multiplier (positive = increasing severity, negative = diminishing)
+  - **[min]/[max]**: Score bounds
 
 ### Generalized Scoring
 
 1. **Potential Invasiveness** (0-525 points)
-	- OSHI, Misc IDs, Uncommon FSI, Concerning FSI, Concerning DI
-	- Measures data collection and reconnaissance capabilities
+  - OSHI, Misc IDs, Uncommon FSI, Concerning FSI, Concerning DI
+  - Measures data collection and reconnaissance capabilities
 
 1. **Potential for Destruction** (0-510 points)
-	- RCE, JNI, Uncommon FSI, Concerning FSI, Uncommon/Concerning MOIA
-	- Measures ability to damage or disrupt systems
+  - RCE, JNI, Uncommon FSI, Concerning FSI, Uncommon/Concerning MOIA
+  - Measures ability to damage or disrupt systems
 
 1. **Likelihood of Intent Masking** (0-300 points)
-	- Common/Concerning MOR, Common MOO
-	- Measures obfuscation and anti-analysis effort
+  - Common/Concerning MOR, Common MOO
+  - Measures obfuscation and anti-analysis effort
 
 ### Output Files
 
